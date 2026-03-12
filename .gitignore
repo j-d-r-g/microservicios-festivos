@@ -1,0 +1,15 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Java / Spring Boot
+target/
+*.class
+*.jar
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
