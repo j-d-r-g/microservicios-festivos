@@ -17,11 +17,12 @@ import com.festivos.festivosapi.repository.CalendarioRepository;
 @Service
 public class FestivoService {
 
-    @Autowired
+   @Autowired
     private FestivoRepository festivoRepository;
 
     @Autowired
     private CalendarioRepository calendarioRepository;
+    
 
     public List<Festivo> obtenerFestivos(int anio) {
 
@@ -37,7 +38,7 @@ public class FestivoService {
             int mes = fecha.getMonthValue();
             int dia = fecha.getDayOfMonth();
 
-            String url = "http://localhost:3000/festivos/" + anio + "/" + mes + "/" + dia;
+            String url = "http://api-node:3000/" + anio + "/" + mes + "/" + dia;
 
             String respuesta = restTemplate.getForObject(url, String.class);
 
@@ -52,7 +53,7 @@ public class FestivoService {
 
                 listaFestivos.add(festivo);
 
-                FestivoEntity entity = new FestivoEntity(
+               FestivoEntity entity = new FestivoEntity(
                         nombre,
                         fecha.toString()
                 );
@@ -99,7 +100,7 @@ public class FestivoService {
                     tipo
             );
 
-            calendarioRepository.save(entity);
+           calendarioRepository.save(entity);
 
             fecha = fecha.plusDays(1);
         }
